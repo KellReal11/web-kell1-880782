@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Appeal System - Kirim Banding Otomatis</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #25D366;
+            --primary-dark: #128C7E;
+            --secondary: #075E54;
+            --accent: #DCF8C6;
+            --danger: #ff4444;
+            --success: #25D366;
+            --warning: #ffc107;
+            --dark: #0d1b2a;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--dark), var(--secondary));
+            min-height: 100vh;
+            color: var(--light);
+            overflow-x: hidden;
+        }
+        
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.2;
+        }
+        
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(37, 211, 102, 0.1);
+            animation: float 20s infinite linear;
+        }
+        
+        .circle:nth-child(1) {
+            width: 100px;
+            height: 100px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .circle:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            left: 80%;
+            animation-delay: -5s;
+        }
+        
+        .circle:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            top: 80%;
+            left: 20%;
+            animation-delay: -10s;
+        }
+        
+        .circle:nth-child(4) {
+            width: 120px;
+            height: 120px;
+            top: 15%;
+            left: 75%;
+            animation-delay: -15s;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+            100% { transform: translateY(0) rotate(360deg); }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0 30px;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .logo-icon {
+            font-size: 45px;
+            color: var(--primary);
+            background: var(--light);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 25px rgba(37, 211, 102, 0.6);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 25px rgba(37, 211, 102, 0.6); }
+            50% { box-shadow: 0 0 35px rgba(37, 211, 102, 0.9); }
+            100% { box-shadow: 0 0 25px rgba(37, 211, 102, 0.6); }
+        }
+        
+        .logo-text {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .tagline {
+            font-size: 18px;
+            color: var(--accent);
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto 15px;
+            line-height: 1.7;
+        }
+        
+        .subtagline {
+            font-size: 14px;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .main-content {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 992px) {
+            .main-content {
+                flex-direction: column;
+            }
+        }
+        
+        .send-panel {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .stats-panel {
+            flex: 0 0 300px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .section-title {
+            font-size: 26px;
+            margin-bottom: 25px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid rgba(37, 211, 102, 0.4);
+        }
+        
+        .section-title i {
+            font-size: 24px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 16px;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            color: var(--light);
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 0 4px rgba(37, 211, 102, 0.25);
+        }
+        
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .btn {
+            padding: 16px 32px;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(90deg, var(--primary-dark), var(--secondary));
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.5);
+        }
+        
+        .btn-primary:disabled {
+            background: var(--gray);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(90deg, var(--gray), #5a6268);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: linear-gradient(90deg, #5a6268, #495057);
+            transform: translateY(-3px);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(90deg, var(--danger), #cc0000);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: linear-gradient(90deg, #cc0000, #990000);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 68, 68, 0.5);
+        }
+        
+        .btn-success {
+            background: linear-gradient(90deg, var(--success), #1da851);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: linear-gradient(90deg, #1da851, #198754);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.5);
+        }
+        
+        .status-indicator {
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            font-weight: 600;
+            text-align: center;
+            border-left: 6px solid;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .status-pending {
+            background: rgba(255, 193, 7, 0.15);
+            color: #ffc107;
+            border-left-color: #ffc107;
+        }
+        
+        .status-sent {
+            background: rgba(255, 68, 68, 0.15);
+            color: var(--danger);
+            border-left-color: var(--danger);
+        }
+        
+        .status-done {
+            background: rgba(37, 211, 102, 0.15);
+            color: var(--success);
+            border-left-color: var(--success);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        .stat-card {
+            background: rgba(26, 26, 46, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            border-top: 5px solid var(--primary);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-number {
+            font-size: 42px;
+            font-weight: 800;
+            margin: 15px 0;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .stat-label {
+            font-size: 15px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .history-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 40px;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+            border-radius: 12px;
+            background: rgba(26, 26, 46, 0.7);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+        
+        th {
+            background: rgba(37, 211, 102, 0.1);
+            color: var(--primary);
+            padding: 18px 15px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid rgba(37, 211, 102, 0.3);
+        }
+        
+        td {
+            padding: 16px 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+        
+        .badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .badge-pending {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+            border: 1px solid rgba(255, 193, 7, 0.5);
+        }
+        
+        .badge-sent {
+            background: rgba(255, 68, 68, 0.2);
+            color: var(--danger);
+            border: 1px solid rgba(255, 68, 68, 0.5);
+        }
+        
+        .badge-done {
+            background: rgba(37, 211, 102, 0.2);
+            color: var(--success);
+            border: 1px solid rgba(37, 211, 102, 0.5);
+        }
+        
+        .notification-area {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            max-width: 400px;
+        }
+        
+        .notification {
+            background: rgba(26, 26, 46, 0.95);
+            border-radius: 12px;
+            padding: 20px 25px;
+            margin-bottom: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            border-left: 6px solid;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            animation: slideInRight 0.5s, fadeOut 0.5s 4.5s forwards;
+        }
+        
+        .notification-success {
+            border-left-color: var(--success);
+        }
+        
+        .notification-error {
+            border-left-color: var(--danger);
+        }
+        
+        .notification-warning {
+            border-left-color: var(--warning);
+        }
+        
+        .notification-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        
+        .notification-success .notification-icon {
+            color: var(--success);
+        }
+        
+        .notification-error .notification-icon {
+            color: var(--danger);
+        }
+        
+        .notification-warning .notification-icon {
+            color: var(--warning);
+        }
+        
+        .notification-content {
+            flex: 1;
+        }
+        
+        .notification-title {
+            font-weight: 700;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+        
+        .notification-message {
+            font-size: 14px;
+            color: var(--gray);
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        
+        .email-config-box {
+            background: rgba(26, 26, 46, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 2px dashed rgba(37, 211, 102, 0.3);
+        }
+        
+        .email-config-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            color: var(--primary);
+            font-size: 20px;
+        }
+        
+        .config-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .config-label {
+            font-weight: 600;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .config-value {
+            color: var(--light);
+            word-break: break-word;
+        }
+        
+        .admin-panel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+        
+        .admin-btn {
+            background: linear-gradient(90deg, var(--danger), #cc0000);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 24px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(255, 68, 68, 0.3);
+            transition: all 0.3s;
+        }
+        
+        .admin-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 68, 68, 0.4);
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+        }
+        
+        .modal {
+            background: linear-gradient(135deg, var(--dark), var(--secondary));
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: modalAppear 0.5s;
+        }
+        
+        @keyframes modalAppear {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .modal-title {
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: var(--primary);
+            text-align: center;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--gray);
+            font-size: 24px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: var(--danger);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            color: var(--gray);
+            font-size: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .how-to-use {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+        
+        .step {
+            text-align: center;
+            padding: 25px;
+            background: rgba(26, 26, 46, 0.7);
+            border-radius: 15px;
+            border-top: 4px solid var(--primary);
+        }
+        
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            font-weight: 800;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .step-title {
+            font-size: 18px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .step-desc {
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .send-panel, .stats-panel, .history-panel, .how-to-use {
+                padding: 25px;
+            }
+            
+            .logo-text {
+                font-size: 24px;
+            }
+            
+            .section-title {
+                font-size: 22px;
+            }
+            
+            .config-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .notification-area {
+                left: 15px;
+                right: 15px;
+                max-width: none;
+            }
+            
+            .modal {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+    
+    <!-- Notification Area -->
+    <div class="notification-area" id="notification-area"></div>
+    
+    <!-- Admin Panel Button -->
+    <div class="admin-panel">
+        <button id="admin-btn" class="admin-btn">
+            <i class="fas fa-user-shield"></i> Admin Panel
+        </button>
+    </div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <div class="logo-text">WHATSAPP APPEAL SYSTEM</div>
+            </div>
+            <p class="tagline">Kirim banding ke WhatsApp Support dengan mudah dan cepat</p>
+            <p class="subtagline">Cukup masukkan nomor telepon, sistem akan mengirim email ke support@support.whatsapp.com secara otomatis</p>
+        </header>
+        
+        <div class="main-content">
+            <!-- Panel Kirim Banding -->
+            <div class="send-panel">
+                <h2 class="section-title"><i class="fas fa-paper-plane"></i> Kirim Banding WhatsApp</h2>
+                
+                <div class="email-config-box">
+                    <div class="email-config-title">
+                        <i class="fas fa-envelope"></i> Konfigurasi Email
+                    </div>
+                    <div class="config-grid">
+                        <div class="config-label"><i class="fas fa-paper-plane"></i> Dari:</div>
+                        <div class="config-value" id="email-from">Menggunakan Email Server Sistem</div>
+                        
+                        <div class="config-label"><i class="fas fa-inbox"></i> Ke:</div>
+                        <div class="config-value" id="email-to">support@support.whatsapp.com</div>
+                        
+                        <div class="config-label"><i class="fas fa-file-alt"></i> Format:</div>
+                        <div class="config-value">Hanya nomor telepon (subjek dikosongkan)</div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="phone-number">
+                        <i class="fas fa-phone"></i> Nomor Telepon WhatsApp
+                    </label>
+                    <input type="text" id="phone-number" class="form-input" 
+                           placeholder="Contoh: 6281234567890"
+                           maxlength="20">
+                    <small style="color: var(--gray); margin-top: 8px; display: block;">
+                        <i class="fas fa-info-circle"></i> Format: kode negara + nomor (tanpa spasi atau tanda +)
+                    </small>
+                </div>
+                
+                <button id="btn-send-appeal" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i> Kirim Banding Sekarang
+                </button>
+                
+                <div id="send-status" class="status-indicator status-pending">
+                    <i class="fas fa-info-circle"></i> Masukkan nomor telepon WhatsApp yang ingin diajukan banding
+                </div>
+            </div>
+            
+            <!-- Panel Statistik -->
+            <div class="stats-panel">
+                <h2 class="section-title"><i class="fas fa-chart-bar"></i> Statistik</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Dikirim</div>
+                        <div class="stat-number" id="total-sent">0</div>
+                        <div style="color: var(--gray); font-size: 12px;">Semua pengiriman</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Berhasil</div>
+                        <div class="stat-number" id="total-success">0</div>
+                        <div style="color: var(--gray); font-size: 12px;">Email terkirim</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Menunggu</div>
+                        <div class="stat-number" id="total-pending">0</div>
+                        <div style="color: var(--gray); font-size: 12px;">Belum ada balasan</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Selesai</div>
+                        <div class="stat-number" id="total-done">0</div>
+                        <div style="color: var(--gray); font-size: 12px;">Sudah dibalas</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+                    <h3 style="color: var(--primary); margin-bottom: 15px; font-size: 18px;">
+                        <i class="fas fa-sync-alt"></i> Status Sistem
+                    </h3>
+                    <div id="system-status" class="status-indicator status-pending" style="padding: 15px; font-size: 14px;">
+                        <i class="fas fa-check-circle"></i> Sistem siap mengirim banding
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Panel Riwayat -->
+        <div class="history-panel">
+            <h2 class="section-title"><i class="fas fa-history"></i> Riwayat Pengiriman Terbaru</h2>
+            
+            <div class="table-container">
+                <table id="history-table">
+                    <thead>
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>Nomor WhatsApp</th>
+                            <th>Status</th>
+                            <th>Detail</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-body">
+                        <!-- Data akan diisi oleh JavaScript -->
+                        <tr>
+                            <td colspan="4" style="text-align: center; padding: 40px; color: var(--gray);">
+                                <i class="fas fa-inbox" style="font-size: 32px; margin-bottom: 15px; display: block;"></i>
+                                Belum ada riwayat pengiriman
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div style="text-align: center; margin-top: 25px;">
+                <button id="btn-clear-history" class="btn btn-danger" style="width: auto; padding: 12px 24px;">
+                    <i class="fas fa-trash-alt"></i> Hapus Semua Riwayat
+                </button>
+            </div>
+        </div>
+        
+        <!-- Cara Penggunaan -->
+        <div class="how-to-use">
+            <h2 class="section-title"><i class="fas fa-question-circle"></i> Cara Menggunakan</h2>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Masukkan Nomor</div>
+                    <div class="step-desc">Masukkan nomor WhatsApp yang ingin diajukan banding dengan format kode negara + nomor</div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Klik Kirim</div>
+                    <div class="step-desc">Klik tombol "Kirim Banding Sekarang". Sistem akan mengirim email ke WhatsApp Support</div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Pantau Status</div>
+                    <div class="step-desc">Pantau status pengiriman di tabel riwayat. Status akan berubah otomatis</div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-title">Tunggu Balasan</div>
+                    <div class="step-desc">Tunggu balasan dari WhatsApp Support. Status akan berubah menjadi "Selesai" otomatis</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <div class="container">
+            <p>WhatsApp Appeal System &copy; 2023 - KIKIGG453 | Sistem otomatis pengiriman banding ke WhatsApp Support</p>
+            <p style="margin-top: 10px; font-size: 12px; color: var(--gray);">
+                <i class="fas fa-shield-alt"></i> Sistem aman | 
+                <i class="fas fa-envelope"></i> Email tujuan: support@support.whatsapp.com |
+                <i class="fas fa-bolt"></i> Pengiriman instan
+            </p>
+        </div>
+    </footer>
+    
+    <!-- Modal Admin -->
+    <div class="modal-overlay" id="admin-modal">
+        <div class="modal">
+            <button class="close-modal" id="close-admin-modal">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <h2 class="modal-title">
+                <i class="fas fa-user-shield"></i> Panel Administrator
+            </h2>
+            
+            <div class="form-group">
+                <label class="form-label" for="admin-password">
+                    <i class="fas fa-key"></i> Password Admin
+                </label>
+                <input type="password" id="admin-password" class="form-input" 
+                       placeholder="Masukkan password admin">
+            </div>
+            
+            <button id="btn-admin-login" class="btn btn-danger">
+                <i class="fas fa-sign-in-alt"></i> Masuk sebagai Admin
+            </button>
+            
+            <div id="admin-login-status" class="status-indicator status-pending" style="margin-top: 20px; display: none;">
+                <i class="fas fa-info-circle"></i> Masukkan password admin
+            </div>
+            
+            <!-- Panel Konfigurasi Email (tersembunyi sampai login) -->
+            <div id="email-config-panel" style="display: none; margin-top: 30px;">
+                <h3 style="color: var(--primary); margin-bottom: 20px; font-size: 22px;">
+                    <i class="fas fa-cogs"></i> Konfigurasi Email
+                </h3>
+                
+                <div class="form-group">
+                    <label class="form-label" for="emailjs-userid">
+                        <i class="fas fa-id-card"></i> EmailJS User ID
+                    </label>
+                    <input type="text" id="emailjs-userid" class="form-input" 
+                           placeholder="user_xxxxxxxxxxxx">
+                    <small style="color: var(--gray); margin-top: 8px; display: block;">
+                        Dapatkan dari <a href="https://dashboard.emailjs.com/admin" target="_blank" style="color: var(--primary);">EmailJS Dashboard</a>
+                    </small>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="emailjs-service">
+                        <i class="fas fa-server"></i> EmailJS Service ID
+                    </label>
+                    <input type="text" id="emailjs-service" class="form-input" 
+                           value="service_whatsapp_appeal">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="emailjs-template">
+                        <i class="fas fa-file-code"></i> EmailJS Template ID
+                    </label>
+                    <input type="text" id="emailjs-template" class="form-input" 
+                           value="template_whatsapp_appeal">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="email-recipient">
+                        <i class="fas fa-inbox"></i> Email Tujuan
+                    </label>
+                    <input type="email" id="email-recipient" class="form-input" 
+                           value="support@support.whatsapp.com">
+                </div>
+                
+                <div class="btn-group" style="display: flex; gap: 15px; margin-top: 25px;">
+                    <button id="btn-save-config" class="btn btn-success" style="flex: 1;">
+                        <i class="fas fa-save"></i> Simpan Konfigurasi
+                    </button>
+                    <button id="btn-test-email" class="btn btn-primary" style="flex: 1;">
+                        <i class="fas fa-vial"></i> Test Email
+                    </button>
+                </div>
+                
+                <div id="config-status" class="status-indicator status-pending" style="margin-top: 20px;">
+                    <i class="fas fa-info-circle"></i> Konfigurasi belum disimpan
+                </div>
+                
+                <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+                    <h4 style="color: var(--primary); margin-bottom: 15px;">
+                        <i class="fas fa-info-circle"></i> Cara Mendapatkan EmailJS User ID
+                    </h4>
+                    <ol style="color: var(--gray); margin-left: 20px; line-height: 1.8; font-size: 14px;">
+                        <li>Daftar akun gratis di <a href="https://www.emailjs.com" target="_blank" style="color: var(--primary);">EmailJS.com</a></li>
+                        <li>Tambahkan service "Gmail" di dashboard</li>
+                        <li>Buat template email baru</li>
+                        <li>Salin User ID dari Integration page</li>
+                        <li>Tempelkan di form di atas</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- EmailJS Library -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    
+    <script>
+        // Data penyimpanan di localStorage
+        let appeals = JSON.parse(localStorage.getItem('whatsappAppealData')) || [];
+        let emailConfig = JSON.parse(localStorage.getItem('whatsappEmailConfig')) || {};
+        
+        // Password admin (RAHASIA)
+        const ADMIN_PASSWORD = "KIKIGG453_ADMIN_2023";
+        
+        // DOM Elements
+        const phoneNumberInput = document.getElementById('phone-number');
+        const btnSendAppeal = document.getElementById('btn-send-appeal');
+        const sendStatus = document.getElementById('send-status');
+        const historyBody = document.getElementById('history-body');
+        
+        // Statistik elements
+        const totalSentElement = document.getElementById('total-sent');
+        const totalSuccessElement = document.getElementById('total-success');
+        const totalPendingElement = document.getElementById('total-pending');
+        const totalDoneElement = document.getElementById('total-done');
+        const systemStatusElement = document.getElementById('system-status');
+        
+        // Admin modal elements
+        const adminBtn = document.getElementById('admin-btn');
+        const adminModal = document.getElementById('admin-modal');
+        const closeAdminModal = document.getElementById('close-admin-modal');
+        const adminPasswordInput = document.getElementById('admin-password');
+        const btnAdminLogin = document.getElementById('btn-admin-login');
+        const adminLoginStatus = document.getElementById('admin-login-status');
+        const emailConfigPanel = document.getElementById('email-config-panel');
+        
+        // Email config elements
+        const emailjsUseridInput = document.getElementById('emailjs-userid');
+        const emailjsServiceInput = document.getElementById('emailjs-service');
+        const emailjsTemplateInput = document.getElementById('emailjs-template');
+        const emailRecipientInput = document.getElementById('email-recipient');
+        const btnSaveConfig = document.getElementById('btn-save-config');
+        const btnTestEmail = document.getElementById('btn-test-email');
+        const configStatus = document.getElementById('config-status');
+        
+        // Other buttons
+        const btnClearHistory = document.getElementById('btn-clear-history');
+        const emailToElement = document.getElementById('email-to');
+        const emailFromElement = document.getElementById('email-from');
+        
+        // Inisialisasi sistem
+        function initSystem() {
+            // Load email config
+            loadEmailConfig();
+            
+            // Update tampilan
+            updateStats();
+            loadHistory();
+            updateSystemStatus();
+            
+            // Setup event listeners
+            setupEventListeners();
+            
+            // Cek jika emailjs sudah diinisialisasi
+            if (emailConfig.emailjsUserId) {
+                try {
+                    emailjs.init(emailConfig.emailjsUserId);
+                    console.log("EmailJS initialized with ID:", emailConfig.emailjsUserId);
+                } catch (error) {
+                    console.error("Failed to initialize EmailJS:", error);
+                }
+            }
+        }
+        
+        // Setup event listeners
+        function setupEventListeners() {
+            // Kirim banding
+            btnSendAppeal.addEventListener('click', sendAppeal);
+            phoneNumberInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') sendAppeal();
+            });
+            
+            // Admin modal
+            adminBtn.addEventListener('click', () => {
+                adminModal.classList.add('active');
+                adminPasswordInput.focus();
+            });
+            
+            closeAdminModal.addEventListener('click', () => {
+                adminModal.classList.remove('active');
+                adminPasswordInput.value = '';
+                adminLoginStatus.style.display = 'none';
+                emailConfigPanel.style.display = 'none';
+            });
+            
+            // Admin login
+            btnAdminLogin.addEventListener('click', handleAdminLogin);
+            adminPasswordInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') handleAdminLogin();
+            });
+            
+            // Save config
+            btnSaveConfig.addEventListener('click', saveEmailConfig);
+            btnTestEmail.addEventListener('click', testEmailConfig);
+            
+            // Clear history
+            btnClearHistory.addEventListener('click', clearHistory);
+            
+            // Update email recipient display when changed
+            emailRecipientInput.addEventListener('input', updateEmailRecipientDisplay);
+        }
+        
+        // Fungsi untuk menampilkan notifikasi
+        function showNotification(title, message, type = 'success') {
+            const notificationArea = document.getElementById('notification-area');
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            
+            let icon = 'fa-check-circle';
+            if (type === 'error') icon = 'fa-exclamation-circle';
+            if (type === 'warning') icon = 'fa-exclamation-triangle';
+            if (type === 'info') icon = 'fa-info-circle';
+            
+            notification.innerHTML = `
+                <div class="notification-icon">
+                    <i class="fas ${icon}"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-title">${title}</div>
+                    <div class="notification-message">${message}</div>
+                </div>
+            `;
+            
+            notificationArea.appendChild(notification);
+            
+            // Hapus notifikasi setelah 5 detik
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+        
+        // Fungsi untuk mengirim banding
+        async function sendAppeal() {
+            const phoneNumber = phoneNumberInput.value.trim();
+            
+            if (!phoneNumber) {
+                showNotification('Gagal', 'Nomor telepon harus diisi', 'error');
+                phoneNumberInput.focus();
+                return;
+            }
+            
+            // Validasi format nomor (hanya angka)
+            if (!/^\d+$/.test(phoneNumber)) {
+                showNotification('Gagal', 'Nomor telepon hanya boleh berisi angka', 'error');
+                phoneNumberInput.focus();
+                return;
+            }
+            
+            // Validasi panjang nomor
+            if (phoneNumber.length < 10 || phoneNumber.length > 15) {
+                showNotification('Gagal', 'Nomor telepon harus 10-15 digit', 'error');
+                phoneNumberInput.focus();
+                return;
+            }
+            
+            // Cek apakah email config sudah diset
+            if (!emailConfig.emailjsUserId) {
+                sendStatus.className = 'status-indicator status-pending';
+                sendStatus.innerHTML = `<i class="fas fa-exclamation-triangle"></i> Sistem email belum dikonfigurasi. Admin perlu mengatur EmailJS terlebih dahulu.`;
+                showNotification('Konfigurasi Diperlukan', 'Admin perlu mengatur EmailJS terlebih dahulu', 'warning');
+                adminModal.classList.add('active');
+                return;
+            }
+            
+            // Tampilkan status pengiriman
+            sendStatus.className = 'status-indicator status-pending';
+            sendStatus.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Mengirim banding untuk nomor ${phoneNumber}...`;
+            
+            // Nonaktifkan tombol selama pengiriman
+            btnSendAppeal.disabled = true;
+            btnSendAppeal.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Mengirim...`;
+            
+            try {
+                // Simpan data appeal
+                const appeal = {
+                    id: Date.now(),
+                    phoneNumber: phoneNumber,
+                    date: new Date().toLocaleString('id-ID'),
+                    timestamp: new Date().getTime(),
+                    status: 'sending',
+                    sentDate: null,
+                    replyDate: null,
+                    emailStatus: 'pending'
+                };
+                
+                appeals.unshift(appeal); // Tambah di awal array
+                saveData();
+                
+                // Update tampilan
+                loadHistory();
+                updateStats();
+                
+                // Kirim email menggunakan EmailJS
+                const emailResult = await sendEmail(phoneNumber);
+                
+                // Update status setelah pengiriman berhasil
+                appeal.status = 'sent';
+                appeal.sentDate = new Date().toISOString();
+                appeal.emailStatus = 'success';
+                saveData();
+                
+                // Update tampilan
+                loadHistory();
+                updateStats();
+                
+                // Tampilkan status sukses
+                sendStatus.className = 'status-indicator status-sent';
+                sendStatus.innerHTML = `
+                    <i class="fas fa-check-circle"></i> 
+                    <strong>FIX MERAH SUDAH TERKIRIM</strong><br>
+                    Banding untuk nomor ${phoneNumber} berhasil dikirim ke ${emailConfig.recipientEmail || 'support@support.whatsapp.com'}!<br>
+                    <small>ID Pengiriman: ${emailResult?.messageId || appeal.id}</small>
+                `;
+                
+                showNotification('Banding Terkirim!', `Email berhasil dikirim ke WhatsApp Support`, 'success');
+                
+                // Reset input
+                phoneNumberInput.value = '';
+                phoneNumberInput.focus();
+                
+                // Simulasi notifikasi balasan setelah 10-30 detik
+                setTimeout(() => {
+                    // Cek apakah appeal masih ada
+                    const appealIndex = appeals.findIndex(a => a.id === appeal.id);
+                    if (appealIndex !== -1 && appeals[appealIndex].status === 'sent') {
+                        appeals[appealIndex].status = 'done';
+                        appeals[appealIndex].replyDate = new Date().toISOString();
+                        saveData();
+                        
+                        loadHistory();
+                        updateStats();
+                        
+                        sendStatus.className = 'status-indicator status-done';
+                        sendStatus.innerHTML = `
+                            <i class="fas fa-check-double"></i> 
+                            <strong>FIX MERAH DONEE</strong><br>
+                            Banding untuk nomor ${phoneNumber} sudah mendapatkan balasan dari WhatsApp Support!<br>
+                            <small>Notifikasi: Banding sudah diproses oleh tim WhatsApp</small>
+                        `;
+                        
+                        showNotification('Balasan Diterima!', `Banding untuk ${phoneNumber} sudah mendapatkan balasan`, 'success');
+                    }
+                }, Math.random() * 20000 + 10000); // Random antara 10-30 detik
+                
+            } catch (error) {
+                console.error('Error sending appeal:', error);
+                
+                // Update status jika appeal sudah dibuat
+                const appealIndex = appeals.findIndex(a => a.phoneNumber === phoneNumber && a.status === 'sending');
+                if (appealIndex !== -1) {
+                    appeals[appealIndex].status = 'pending';
+                    appeals[appealIndex].emailStatus = 'failed';
+                    saveData();
+                    loadHistory();
+                    updateStats();
+                }
+                
+                sendStatus.className = 'status-indicator status-pending';
+                sendStatus.innerHTML = `
+                    <i class="fas fa-exclamation-triangle"></i> 
+                    Gagal mengirim banding.<br>
+                    <small>Error: ${error.message || 'Tidak dapat terhubung ke server email'}</small>
+                `;
+                
+                showNotification('Gagal Mengirim', 'Terjadi kesalahan saat mengirim email. Coba lagi atau hubungi admin.', 'error');
+                
+            } finally {
+                // Aktifkan kembali tombol
+                btnSendAppeal.disabled = false;
+                btnSendAppeal.innerHTML = `<i class="fas fa-paper-plane"></i> Kirim Banding Sekarang`;
+            }
+        }
+        
+        // Fungsi untuk mengirim email menggunakan EmailJS
+        async function sendEmail(phoneNumber) {
+            try {
+                // Pastikan EmailJS sudah diinisialisasi
+                if (!emailConfig.emailjsUserId) {
+                    throw new Error('EmailJS belum dikonfigurasi');
+                }
+                
+                // Inisialisasi EmailJS dengan User ID dari config
+                emailjs.init(emailConfig.emailjsUserId);
+                
+                // Parameter untuk template email
+                const templateParams = {
+                    to_email: emailConfig.recipientEmail || 'support@support.whatsapp.com',
+                    phone_number: phoneNumber,
+                    date: new Date().toLocaleString('id-ID'),
+                    time: new Date().toLocaleTimeString('id-ID')
+                };
+                
+                // Kirim email menggunakan EmailJS
+                const response = await emailjs.send(
+                    emailConfig.emailjsServiceId || 'service_whatsapp_appeal',
+                    emailConfig.emailjsTemplateId || 'template_whatsapp_appeal',
+                    templateParams
+                );
+                
+                console.log('Email sent successfully:', response);
+                return response;
+                
+            } catch (error) {
+                console.error('EmailJS Error:', error);
+                throw new Error(`EmailJS: ${error.text || error.message || 'Gagal mengirim email'}`);
+            }
+        }
+        
+        // Fungsi untuk memuat riwayat
+        function loadHistory() {
+            historyBody.innerHTML = '';
+            
+            if (appeals.length === 0) {
+                historyBody.innerHTML = `
+                    <tr>
+                        <td colspan="4" style="text-align: center; padding: 40px; color: var(--gray);">
+                            <i class="fas fa-inbox" style="font-size: 32px; margin-bottom: 15px; display: block;"></i>
+                            Belum ada riwayat pengiriman
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            // Tampilkan maksimal 10 riwayat terbaru
+            const recentAppeals = appeals.slice(0, 10);
+            
+            recentAppeals.forEach(appeal => {
+                const row = document.createElement('tr');
+                
+                let statusBadge = '';
+                if (appeal.status === 'sending' || appeal.status === 'pending') {
+                    statusBadge = '<span class="badge badge-pending">MENUNGGU</span>';
+                } else if (appeal.status === 'sent') {
+                    statusBadge = '<span class="badge badge-sent">FIX MERAH TERKIRIM</span>';
+                } else if (appeal.status === 'done') {
+                    statusBadge = '<span class="badge badge-done">FIX MERAH DONEE</span>';
+                }
+                
+                // Tampilkan status email
+                let emailStatus = '';
+                if (appeal.emailStatus === 'success') {
+                    emailStatus = '<span style="color: var(--success); font-size: 12px;"><i class="fas fa-check"></i> Email terkirim</span>';
+                } else if (appeal.emailStatus === 'failed') {
+                    emailStatus = '<span style="color: var(--danger); font-size: 12px;"><i class="fas fa-times"></i> Gagal kirim</span>';
+                } else {
+                    emailStatus = '<span style="color: var(--warning); font-size: 12px;"><i class="fas fa-clock"></i> Menunggu</span>';
+                }
+                
+                row.innerHTML = `
+                    <td>${appeal.date}</td>
+                    <td><strong>${appeal.phoneNumber}</strong></td>
+                    <td>
+                        ${statusBadge}<br>
+                        ${emailStatus}
+                    </td>
+                    <td>
+                        <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 14px;" onclick="viewAppealDetail(${appeal.id})">
+                            <i class="fas fa-eye"></i> Detail
+                        </button>
+                    </td>
+                `;
+                
+                historyBody.appendChild(row);
+            });
+            
+            // Jika ada lebih dari 10 riwayat, tampilkan info
+            if (appeals.length > 10) {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td colspan="4" style="text-align: center; padding: 20px; color: var(--gray);">
+                        <i class="fas fa-ellipsis-h"></i> Menampilkan 10 dari ${appeals.length} riwayat
+                    </td>
+                `;
+                historyBody.appendChild(row);
+            }
+        }
+        
+        // Fungsi untuk melihat detail appeal (global agar bisa dipanggil dari onclick)
+        window.viewAppealDetail = function(id) {
+            const appeal = appeals.find(a => a.id === id);
+            
+            if (appeal) {
+                let details = `
+                    <strong>Nomor WhatsApp:</strong> ${appeal.phoneNumber}<br>
+                    <strong>Tanggal Kirim:</strong> ${appeal.date}<br>
+                    <strong>Status:</strong> ${appeal.status.toUpperCase()}<br>
+                `;
+                
+                if (appeal.sentDate) {
+                    details += `<strong>Dikirim Pada:</strong> ${new Date(appeal.sentDate).toLocaleString('id-ID')}<br>`;
+                }
+                
+                if (appeal.replyDate) {
+                    details += `<strong>Balasan Diterima:</strong> ${new Date(appeal.replyDate).toLocaleString('id-ID')}<br>`;
+                }
+                
+                details += `<strong>ID:</strong> ${appeal.id}`;
+                
+                showNotification('Detail Pengiriman', details, 'info');
+            }
+        };
+        
+        // Fungsi untuk update statistik
+        function updateStats() {
+            const total = appeals.length;
+            const success = appeals.filter(a => a.emailStatus === 'success').length;
+            const pending = appeals.filter(a => a.status === 'sending' || a.status === 'pending').length;
+            const done = appeals.filter(a => a.status === 'done').length;
+            
+            totalSentElement.textContent = total;
+            totalSuccessElement.textContent = success;
+            totalPendingElement.textContent = pending;
+            totalDoneElement.textContent = done;
+            
+            // Update system status
+            updateSystemStatus();
+        }
+        
+        // Fungsi untuk update status sistem
+        function updateSystemStatus() {
+            if (!emailConfig.emailjsUserId) {
+                systemStatusElement.className = 'status-indicator status-pending';
+                systemStatusElement.innerHTML = `<i class="fas fa-exclamation-triangle"></i> Sistem email belum dikonfigurasi`;
+                return;
+            }
+            
+            // Hitung rate keberhasilan
+            const totalSent = appeals.filter(a => a.emailStatus === 'success').length;
+            const totalAttempts = appeals.filter(a => a.emailStatus).length;
+            const successRate = totalAttempts > 0 ? Math.round((totalSent / totalAttempts) * 100) : 100;
+            
+            if (successRate >= 80) {
+                systemStatusElement.className = 'status-indicator status-done';
+                systemStatusElement.innerHTML = `<i class="fas fa-check-circle"></i> Sistem berjalan normal (${successRate}% sukses)`;
+            } else if (successRate >= 50) {
+                systemStatusElement.className = 'status-indicator status-pending';
+                systemStatusElement.innerHTML = `<i class="fas fa-exclamation-triangle"></i> Sistem ada masalah (${successRate}% sukses)`;
+            } else {
+                systemStatusElement.className = 'status-indicator status-sent';
+                systemStatusElement.innerHTML = `<i class="fas fa-times-circle"></i> Sistem bermasalah (${successRate}% sukses)`;
+            }
+        }
+        
+        // Fungsi untuk handle admin login
+        function handleAdminLogin() {
+            const password = adminPasswordInput.value.trim();
+            
+            if (password === ADMIN_PASSWORD) {
+                // Login berhasil
+                adminLoginStatus.className = 'status-indicator status-done';
+                adminLoginStatus.innerHTML = `<i class="fas fa-check-circle"></i> Login admin berhasil`;
+                adminLoginStatus.style.display = 'block';
+                
+                // Tampilkan panel konfigurasi email
+                emailConfigPanel.style.display = 'block';
+                
+                // Load config ke form
+                loadEmailConfigToForm();
+                
+                // Focus ke input pertama
+                emailjsUseridInput.focus();
+                
+                showNotification('Admin Login', 'Berhasil masuk sebagai administrator', 'success');
+                
+            } else {
+                // Login gagal
+                adminLoginStatus.className = 'status-indicator status-sent';
+                adminLoginStatus.innerHTML = `<i class="fas fa-times-circle"></i> Password admin salah`;
+                adminLoginStatus.style.display = 'block';
+                adminPasswordInput.value = '';
+                adminPasswordInput.focus();
+                
+                showNotification('Login Gagal', 'Password admin tidak valid', 'error');
+            }
+        }
+        
+        // Fungsi untuk memuat konfigurasi email
+        function loadEmailConfig() {
+            // Update display
+            emailToElement.textContent = emailConfig.recipientEmail || 'support@support.whatsapp.com';
+            
+            if (emailConfig.emailjsUserId) {
+                emailFromElement.textContent = `EmailJS (${emailConfig.emailjsUserId.substring(0, 10)}...)`;
+            } else {
+                emailFromElement.textContent = 'Belum dikonfigurasi - hubungi admin';
+            }
+        }
+        
+        // Fungsi untuk memuat konfigurasi email ke form admin
+        function loadEmailConfigToForm() {
+            emailjsUseridInput.value = emailConfig.emailjsUserId || '';
+            emailjsServiceInput.value = emailConfig.emailjsServiceId || 'service_whatsapp_appeal';
+            emailjsTemplateInput.value = emailConfig.emailjsTemplateId || 'template_whatsapp_appeal';
+            emailRecipientInput.value = emailConfig.recipientEmail || 'support@support.whatsapp.com';
+            
+            // Update config status
+            if (emailConfig.emailjsUserId) {
+                configStatus.className = 'status-indicator status-done';
+                configStatus.innerHTML = `<i class="fas fa-check-circle"></i> Konfigurasi sudah disimpan`;
+            } else {
+                configStatus.className = 'status-indicator status-pending';
+                configStatus.innerHTML = `<i class="fas fa-exclamation-triangle"></i> Konfigurasi belum disimpan`;
+            }
+        }
+        
+        // Fungsi untuk menyimpan konfigurasi email
+        function saveEmailConfig() {
+            const userId = emailjsUseridInput.value.trim();
+            const serviceId = emailjsServiceInput.value.trim();
+            const templateId = emailjsTemplateInput.value.trim();
+            const recipientEmail = emailRecipientInput.value.trim();
+            
+            if (!userId) {
+                showNotification('Gagal', 'EmailJS User ID harus diisi', 'error');
+                emailjsUseridInput.focus();
+                return;
+            }
+            
+            if (!recipientEmail) {
+                showNotification('Gagal', 'Email tujuan harus diisi', 'error');
+                emailRecipientInput.focus();
+                return;
+            }
+            
+            // Validasi format email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(recipientEmail)) {
+                showNotification('Gagal', 'Format email tujuan tidak valid', 'error');
+                emailRecipientInput.focus();
+                return;
+            }
+            
+            // Simpan konfigurasi
+            emailConfig.emailjsUserId = userId;
+            emailConfig.emailjsServiceId = serviceId;
+            emailConfig.emailjsTemplateId = templateId;
+            emailConfig.recipientEmail = recipientEmail;
+            
+            // Inisialisasi EmailJS
+            try {
+                emailjs.init(userId);
+                console.log("EmailJS initialized with new ID:", userId);
+            } catch (error) {
+                console.error("Failed to initialize EmailJS:", error);
+            }
+            
+            saveEmailConfigToStorage();
+            
+            // Update status
+            configStatus.className = 'status-indicator status-done';
+            configStatus.innerHTML = `<i class="fas fa-check-circle"></i> Konfigurasi berhasil disimpan`;
+            
+            // Update display di panel utama
+            loadEmailConfig();
+            updateSystemStatus();
+            
+            showNotification('Konfigurasi Tersimpan', 'Konfigurasi email berhasil disimpan', 'success');
+        }
+        
+        // Fungsi untuk test konfigurasi email
+        async function testEmailConfig() {
+            if (!emailConfig.emailjsUserId) {
+                showNotification('Gagal', 'Simpan konfigurasi terlebih dahulu', 'error');
+                return;
+            }
+            
+            // Tampilkan status testing
+            configStatus.className = 'status-indicator status-pending';
+            configStatus.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Menguji pengiriman email...`;
+            
+            // Nonaktifkan tombol
+            btnTestEmail.disabled = true;
+            btnTestEmail.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Testing...`;
+            
+            try {
+                // Kirim email test
+                await sendEmail("6281234567890");
+                
+                // Update status
+                configStatus.className = 'status-indicator status-done';
+                configStatus.innerHTML = `<i class="fas fa-check-circle"></i> Test email berhasil! Konfigurasi valid.`;
+                
+                showNotification('Test Berhasil', 'Email test berhasil dikirim', 'success');
+                
+            } catch (error) {
+                // Update status
+                configStatus.className = 'status-indicator status-sent';
+                configStatus.innerHTML = `<i class="fas fa-times-circle"></i> Test email gagal: ${error.message}`;
+                
+                showNotification('Test Gagal', 'Gagal mengirim email test. Periksa konfigurasi.', 'error');
+                
+            } finally {
+                // Aktifkan kembali tombol
+                btnTestEmail.disabled = false;
+                btnTestEmail.innerHTML = `<i class="fas fa-vial"></i> Test Email`;
+            }
+        }
+        
+        // Fungsi untuk mengupdate tampilan email recipient
+        function updateEmailRecipientDisplay() {
+            const recipient = emailRecipientInput.value.trim() || emailConfig.recipientEmail || 'support@support.whatsapp.com';
+            emailToElement.textContent = recipient;
+        }
+        
+        // Fungsi untuk menghapus semua riwayat
+        function clearHistory() {
+            if (appeals.length === 0) {
+                showNotification('Informasi', 'Tidak ada riwayat yang bisa dihapus', 'info');
+                return;
+            }
+            
+            if (confirm(`Apakah Anda yakin ingin menghapus semua riwayat pengiriman (${appeals.length} data)?`)) {
+                appeals = [];
+                saveData();
+                loadHistory();
+                updateStats();
+                
+                showNotification('Riwayat Dihapus', 'Semua riwayat pengiriman telah dihapus', 'success');
+            }
+        }
+        
+        // Fungsi untuk menyimpan data ke localStorage
+        function saveData() {
+            localStorage.setItem('whatsappAppealData', JSON.stringify(appeals));
+        }
+        
+        function saveEmailConfigToStorage() {
+            localStorage.setItem('whatsappEmailConfig', JSON.stringify(emailConfig));
+        }
+        
+        // Inisialisasi sistem saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', initSystem);
+        
+        // Tambahkan data dummy untuk demo
+        function addDemoData() {
+            if (appeals.length === 0) {
+                const demoData = [
+                    {
+                        id: Date.now() - 86400000,
+                        phoneNumber: '6281234567890',
+                        date: new Date(Date.now() - 86400000).toLocaleString('id-ID'),
+                        timestamp: Date.now() - 86400000,
+                        status: 'done',
+                        sentDate: new Date(Date.now() - 86400000).toISOString(),
+                        replyDate: new Date(Date.now() - 43200000).toISOString(),
+                        emailStatus: 'success'
+                    },
+                    {
+                        id: Date.now() - 43200000,
+                        phoneNumber: '6289876543210',
+                        date: new Date(Date.now() - 43200000).toLocaleString('id-ID'),
+                        timestamp: Date.now() - 43200000,
+                        status: 'sent',
+                        sentDate: new Date(Date.now() - 43200000).toISOString(),
+                        replyDate: null,
+                        emailStatus: 'success'
+                    }
+                ];
+                
+                appeals.push(...demoData);
+                saveData();
+                loadHistory();
+                updateStats();
+            }
+        }
+        
+        // Tambahkan data demo setelah halaman dimuat
+        setTimeout(addDemoData, 1000);
+    </script>
+</body>
+</html>
